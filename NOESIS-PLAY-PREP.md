@@ -84,3 +84,8 @@ Play listing.
 - **Hosted + LIVE:** https://noesis-meditation-app.vercel.app (Vercel project noesis-meditation-app, team transcendental-gateways; verified: root 200 + title, manifest 200, icons 200).
 - **twa-manifest.json added** (package com.axiomzetainnovations.noesis — provisional, follows the Mind Forge com. convention; host = the Vercel URL above; Play Billing enabled for the $15.99/mo subscription).
 - **Still needs:** signing keystore (generate with keytool; update public/.well-known/assetlinks.json with its SHA-256 fingerprint — assetlinks does NOT exist yet), TWA AAB build (Bubblewrap needs the Android SDK, not installed on the VM, or a GitHub Actions CI build like Quadra-Minds), Play Console steps (create app, upload AAB, $15.99/mo subscription, listing, content rating, privacy policy, submit).
+
+## Status 2026-11-13 ~07:54 CST
+- **Signing keystore generated** (~/workspace/secrets/noesis/android.keystore, alias android, RSA 2048, validity 10000d; password in keystore-password.txt, mode 600 — never committed). SHA-256 fingerprint: 05:37:87:45:36:6E:36:1A:AC:D9:A2:B1:AA:C5:E6:73:BE:CC:93:B5:D2:91:A2:24:43:03:50:E2:2E:B1:93:E1.
+- **assetlinks.json added** (public/.well-known/assetlinks.json) with the keystore fingerprint. android.keystore added to .gitignore.
+- **Still needs:** TWA AAB build (Bubblewrap + Android SDK), Play Console steps.

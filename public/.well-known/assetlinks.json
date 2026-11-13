@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.axiomzetainnovations.noesis",
+      "sha256_cert_fingerprints": [
+        "05:37:87:45:36:6E:36:1A:AC:D9:A2:B1:AA:C5:E6:73:BE:CC:93:B5:D2:91:A2:24:43:03:50:E2:2E:B1:93:E1"
+      ]
+    }
+  }
+]
