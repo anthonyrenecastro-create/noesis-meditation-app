@@ -6,7 +6,7 @@
   "themeColor": "#08090d",
   "navigationColor": "#08090d",
   "backgroundColor": "#08090d",
-  "enableNotifications": false,
+  "enableNotifications": true,
   "startUrl": "/",
   "iconUrl": "https://noesis-meditation-app.vercel.app/pwa-512x512.png",
   "maskableIconUrl": "https://noesis-meditation-app.vercel.app/pwa-maskable-512x512.png",
