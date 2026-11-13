@@ -79,3 +79,8 @@ Play listing.
   offline requirement. Add one later only if offline support is wanted.
 - `npm install` fails for this project (vite 8.3 wants esbuild ^0.27/0.28, the
   project pins ^0.25); `bun install` works. The build above used bun.
+
+## Status 2026-11-13 ~07:41 CST
+- **Hosted + LIVE:** https://noesis-meditation-app.vercel.app (Vercel project noesis-meditation-app, team transcendental-gateways; verified: root 200 + title, manifest 200, icons 200).
+- **twa-manifest.json added** (package com.axiomzetainnovations.noesis — provisional, follows the Mind Forge com. convention; host = the Vercel URL above; Play Billing enabled for the $15.99/mo subscription).
+- **Still needs:** signing keystore (generate with keytool; update public/.well-known/assetlinks.json with its SHA-256 fingerprint — assetlinks does NOT exist yet), TWA AAB build (Bubblewrap needs the Android SDK, not installed on the VM, or a GitHub Actions CI build like Quadra-Minds), Play Console steps (create app, upload AAB, $15.99/mo subscription, listing, content rating, privacy policy, submit).

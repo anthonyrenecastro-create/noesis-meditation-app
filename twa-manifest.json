@@ -1,0 +1,27 @@
+{
+  "packageId": "com.axiomzetainnovations.noesis",
+  "host": "noesis-meditation-app.vercel.app",
+  "name": "NOESIS — Visual Consciousness Exploration Engine",
+  "launcherName": "NOESIS",
+  "themeColor": "#08090d",
+  "navigationColor": "#08090d",
+  "backgroundColor": "#08090d",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://noesis-meditation-app.vercel.app/pwa-512x512.png",
+  "maskableIconUrl": "https://noesis-meditation-app.vercel.app/pwa-maskable-512x512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "webManifestUrl": "https://noesis-meditation-app.vercel.app/manifest.webmanifest",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": true
+    }
+  },
+  "signingKey": {
+    "path": "./android.keystore",
+    "alias": "android"
+  }
+}
