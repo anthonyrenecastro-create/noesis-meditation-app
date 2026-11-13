@@ -1,0 +1,81 @@
+# NOESIS — Google Play (TWA) Prep
+
+**Date:** 2026-11-13
+**App:** NOESIS — Visual Consciousness Exploration Engine (Vite + React 19 + TypeScript SPA; Three.js shaders + WebAudio)
+**Working copy:** `~/workspace/noesis-inspect/` (unzipped from the user upload; original zip untouched at `~/workspace/user/files/noesis-_-visual-consciousness-exploration-engine.zip`)
+**Goal:** publish on Google Play as a TWA at **$15.99/month** (subscription).
+
+## What was created (2026-11-13)
+
+New `public/` directory with the PWA assets the app was missing:
+
+| File | Size | Notes |
+|---|---|---|
+| `public/pwa-512x512.png` | 249,641 B | App icon, 512×512 PNG. Luminous eye with a flower-of-life mandala iris, cyan/violet on near-black blue — matches the app palette (`#08090d` bg, `#00f2fe` cyan accent). No text. |
+| `public/pwa-192x192.png` | 49,488 B | Same icon resized to 192×192 PNG. |
+| `public/pwa-maskable-512x512.png` | 180,411 B | Maskable icon, 512×512 PNG: motif scaled to 80% of the canvas, centered on a solid `#08090d` background so it survives adaptive-icon masking. |
+| `public/manifest.webmanifest` | 978 B | Web app manifest (see below). |
+| `public/manifest.json` | 978 B | Identical copy — the sibling apps ship both. |
+
+Supporting files (outside `public/`, not shipped in the build):
+- `noesis-icon-source.webp` — the generated 1600×1600 icon source.
+- `noesis-icon-generation.json` — generation metadata for the icon.
+
+Also edited `index.html`: added `<link rel="manifest" href="/manifest.webmanifest">`, `<meta name="theme-color" content="#08090d">`, and `<link rel="apple-touch-icon" href="/pwa-192x192.png">`.
+
+### Manifest summary
+
+- `name`: "NOESIS — Visual Consciousness Exploration Engine"
+- `short_name`: "NOESIS"
+- `id`: `com.axiomzetainnovations.noesis` (**PROVISIONAL** — see below)
+- `description`: from `metadata.json` (perception / visual attention / relaxation / subjective states through generative mathematics and procedural shaders)
+- `start_url` / `scope`: `/`
+- `display`: `standalone`
+- `theme_color` / `background_color`: `#08090d` (app body background)
+- `lang`: `en-US`
+- `categories`: `health`, `lifestyle`, `entertainment`
+- `icons`: 192×192 (`any`), 512×512 (`any`), 512×512 (`maskable`)
+
+### Build verification
+
+`bun run build` succeeds (1.15s, Vite 8.3.5). All five PWA files are copied into `dist/` by Vite. `dist/` is now 1.4M total (was 924K before the icons).
+
+## Provisional package name
+
+`com.axiomzetainnovations.noesis` — chosen by analogy with the sibling apps
+(`com.axiomzetainnovations.convergenceform` for Mind Forge). It is **provisional**:
+it is only used as the manifest `id` for now and becomes permanent the moment the
+Play Console app is created with it. Confirm with Anthony before creating the
+Play listing.
+
+## Still needed before a TWA build
+
+1. **A hosting URL** — the static `dist/` build needs a public HTTPS home (repo +
+   host decision pending with Anthony). Same pattern as the sibling apps: a repo
+   (e.g. axiomzeta) + a static host (Vercel/Render/GitHub Pages). The TWA wraps
+   this URL, so nothing downstream can start until it exists.
+2. **`twa-manifest.json`** — needs the host URL (plus the package name, app name,
+   colors, and icon URLs). Bubblewrap generates the Android project from it.
+3. **A signing keystore** — new app, new keystore. Generate with `keytool`
+   (or let Bubblewrap create one) and back the `.jks` + passwords up securely;
+   losing it means the app can never be updated under the same package name.
+4. **Play Console steps** (Anthony's, in the console):
+   - Create the app with the package name above.
+   - Upload the signed AAB produced from the TWA build.
+   - Create the **$15.99/month subscription** (base plan + offer; note the 7-day
+     free trial pattern used by the sibling listings if he wants it here too).
+   - Store listing (title, short/full description, screenshots, feature graphic,
+     icon — the 512×512 PNG doubles as the Play store icon).
+   - Content rating questionnaire (note: the app includes optional strobe/flashing
+     visuals — disclose it; the app already gates first use behind a safety modal).
+   - Privacy policy URL (needs a published policy page, as with Quadra-Minds).
+   - Submit for review.
+
+## Notes
+
+- The app is fully self-contained (no backend, no Gemini calls in code despite
+  the AI Studio metadata claiming server-side Gemini) — static hosting is enough.
+- No service worker was added: a TWA does not require one, and the app has no
+  offline requirement. Add one later only if offline support is wanted.
+- `npm install` fails for this project (vite 8.3 wants esbuild ^0.27/0.28, the
+  project pins ^0.25); `bun install` works. The build above used bun.

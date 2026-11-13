@@ -1,0 +1,6 @@
+{
+  "name": "NOESIS — Visual Consciousness Exploration Engine",
+  "description": "An immersive visual environment exploring human perception, visual attention, relaxation, and subjective states of consciousness through generative mathematics and procedural shaders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

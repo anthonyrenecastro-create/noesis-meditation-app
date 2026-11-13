@@ -1,0 +1,38 @@
+{
+  "background_color": "#08090d",
+  "categories": [
+    "health",
+    "lifestyle",
+    "entertainment"
+  ],
+  "description": "An immersive visual environment exploring human perception, visual attention, relaxation, and subjective states of consciousness through generative mathematics and procedural shaders.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "/pwa-192x192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "/pwa-512x512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "/pwa-maskable-512x512.png",
+      "type": "image/png"
+    }
+  ],
+  "id": "com.axiomzetainnovations.noesis",
+  "lang": "en-US",
+  "name": "NOESIS — Visual Consciousness Exploration Engine",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "NOESIS",
+  "start_url": "/",
+  "theme_color": "#08090d"
+}
