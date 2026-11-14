@@ -3,6 +3,7 @@ import {
   Shield,
   Sliders,
   Compass,
+  Crown,
   Maximize2,
   Minimize2,
   Volume2,
@@ -33,6 +34,8 @@ import { ResearchDashboard } from './components/ResearchDashboard';
 import { SafetyModal } from './components/SafetyModal';
 import { PreSessionModal } from './components/PreSessionModal';
 import { PostSessionModal } from './components/PostSessionModal';
+import { PaywallModal } from './components/PaywallModal';
+import { useSubscription } from './billing/useSubscription';
 
 const INITIAL_MODULATION: ModulationParams = {
   brightness: 50,
@@ -109,6 +112,10 @@ export default function App() {
   const [isLaboratoryOpen, setIsLaboratoryOpen] = useState(false);
   const [isResearchOpen, setIsResearchOpen] = useState(false);
   const [isSafetyOpen, setIsSafetyOpen] = useState(false);
+  const [isPaywallOpen, setIsPaywallOpen] = useState(false);
+  // Google Play subscription (Digital Goods API). In the Android app this
+  // gates entry; on the open web the API is absent and the app runs ungated.
+  const sub = useSubscription();
   const [hasAcceptedSafety, setHasAcceptedSafety] = useState(() => {
     return localStorage.getItem('noesis_safety_accepted') === 'true';
   });
@@ -372,6 +379,33 @@ export default function App() {
     localStorage.setItem('noesis_safety_accepted', 'true');
   };
 
+  // Hard gate (Android app only): render no app UI until the
+  // subscription check resolves, and none at all while there is no
+  // active subscription. 'premium' and 'unavailable' (open web) fall
+  // through to the full app below. The safety modal still gates first
+  // session use once the app itself is entered.
+  if (sub.status === 'loading') {
+    return (
+      <div className="relative w-screen h-screen overflow-hidden bg-[#08090d] text-slate-100 flex items-center justify-center">
+        <p className="text-sm font-mono text-cyan-400 tracking-wider">
+          Checking subscription…
+        </p>
+      </div>
+    );
+  }
+  if (sub.status === 'free') {
+    return (
+      <div className="relative w-screen h-screen overflow-hidden bg-[#08090d]">
+        <PaywallModal
+          isOpen
+          blocking
+          onClose={() => {}}
+          sub={sub}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-black text-slate-100 select-none font-sans">
       {/* 1. Core Visual Engine (Three.js WebGL & GLSL Shaders) */}
@@ -495,6 +529,15 @@ export default function App() {
             {isFullscreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </button>
 
+          {/* Subscription / Premium Button */}
+          <button
+            onClick={() => setIsPaywallOpen(true)}
+            className="p-2 bg-[#0a0d17]/80 border border-slate-800 hover:border-cyan-500 rounded-lg text-cyan-400 hover:text-white transition-colors cursor-pointer"
+            title="Subscription — NOESIS Premium"
+          >
+            <Crown className="w-4 h-4" />
+          </button>
+
           {/* Safety Notice Button */}
           <button
             onClick={() => setIsSafetyOpen(true)}
@@ -599,6 +642,14 @@ export default function App() {
         isOpen={isPostSurveyOpen}
         actualDurationSec={elapsedSec}
         onSave={handlePostSurveySave}
+      />
+
+      {/* 10. Google Play Premium Paywall (info/purchase sheet; the hard
+          gate for unsubscribed Android users renders earlier) */}
+      <PaywallModal
+        isOpen={isPaywallOpen}
+        onClose={() => setIsPaywallOpen(false)}
+        sub={sub}
       />
     </div>
   );
