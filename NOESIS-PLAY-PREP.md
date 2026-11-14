@@ -89,3 +89,43 @@ Play listing.
 - **Signing keystore generated** (~/workspace/secrets/noesis/android.keystore, alias android, RSA 2048, validity 10000d; password in keystore-password.txt, mode 600 — never committed). SHA-256 fingerprint: 05:37:87:45:36:6E:36:1A:AC:D9:A2:B1:AA:C5:E6:73:BE:CC:93:B5:D2:91:A2:24:43:03:50:E2:2E:B1:93:E1.
 - **assetlinks.json added** (public/.well-known/assetlinks.json) with the keystore fingerprint. android.keystore added to .gitignore.
 - **Still needs:** TWA AAB build (Bubblewrap + Android SDK), Play Console steps.
+
+## Status 2026-11-14 ~08:51 CST — AAB BUILT + VERIFIED
+- **AAB built in GitHub Actions CI** (run 43606750654, workflow
+  `.github/workflows/build-aab.yml`): local Gradle builds are impossible from
+  the Muse VM — the runtime's `other_tcp` permission is on Ask, and Ask mode
+  holds + drops the Gradle client↔daemon loopback connection even when the
+  approval is granted. CI is the build route (pivoted 2026-11-14 ~08:26 on
+  Anthony's "Switch to backup").
+- **Six CI runs to green.** Fixes along the way (all in the repo now):
+  - `bubblewrap update --skipVersionUpgrade` before `bubblewrap build`
+    (dodges the interactive regenerate prompt on a fresh checkout).
+  - Pre-write `~/.bubblewrap/config.json` (jdkPath + androidSdkPath) before
+    any bubblewrap invocation — otherwise the first-run JDK-install prompt
+    kills the run (exit 130).
+  - Symlink `cmdline-tools/latest` → `$ANDROID_HOME/tools/` — Bubblewrap's
+    SDK validation requires a `tools/` (or `bin/`) dir at the SDK root.
+  - `splashScreenFadeOutDuration: 300` in twa-manifest.json — Bubblewrap
+    1.27 emits the field unconditionally into app/build.gradle; absent, it
+    renders `splashScreenFadeOutDuration: ,` (invalid Groovy).
+  - `minSdkVersion: 24` in twa-manifest.json — the Play Billing library
+    needs 23, androidbrowserhelper 2.7.4 needs 24 (Bubblewrap default is 21).
+  - Artifact glob is `app-release*.aab` — Bubblewrap 1.27's signed bundle
+    is `app-release-bundle.aab`, NOT `app-release-signed.aab`.
+- **AAB verified:** `app-release-bundle.aab`, 3.86 MB; jarsigner "jar
+  verified."; signing cert SHA-256 matches the keystore fingerprint
+  (05:37:87:45:…:93:E1) and the live assetlinks.json; package
+  com.axiomzetainnovations.noesis (1.0.0, code 1). Artifact kept at
+  ~/workspace/twa-build/noesis-aab/app-release-bundle.aab.
+- **Secrets hygiene:** the fine-grained CI token
+  (cami-noesis-ci-2026-11-14, noesis repo only, Secrets+Actions RW) and the
+  base64 keystore copy were shredded after the artifact download; the
+  GitHub-side token expires Nov 21 2026. The 3 repo secrets
+  (KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_PASSWORD) remain in place for
+  future rebuilds.
+- **Still needs:** Play Console (app ID 4972645042438940649, Draft) — upload
+  AAB, create the $15.99/mo subscription product (`noesis_monthly`, 7-day
+  free trial introductory offer), fill the store listing
+  (~/workspace/play-listings/noesis-listing.md + screenshots + feature
+  graphic), content rating (disclose the optional strobe), privacy policy
+  URL, submit.
