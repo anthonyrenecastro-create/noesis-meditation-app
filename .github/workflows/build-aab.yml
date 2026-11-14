@@ -57,6 +57,16 @@ jobs:
           echo "ANDROID_HOME=$ANDROID_HOME" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$ANDROID_HOME" >> "$GITHUB_ENV"
 
+      - name: Configure Bubblewrap
+        # Fresh runners have no ~/.bubblewrap/config.json, so Bubblewrap's
+        # first run prompts "Do you want Bubblewrap to install the JDK?"
+        # on stdin and dies in CI (exit 130). Pre-writing the config
+        # with the JDK/SDK paths setup-java and sdkmanager installed
+        # skips the prompt entirely.
+        run: |
+          mkdir -p ~/.bubblewrap
+          printf '{\n  "jdkPath": "%s",\n  "androidSdkPath": "%s"\n}\n' "$JAVA_HOME" "$ANDROID_HOME" > ~/.bubblewrap/config.json
+
       - name: Restore release keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android.keystore
 
