@@ -7,6 +7,7 @@
   "navigationColor": "#08090d",
   "backgroundColor": "#08090d",
   "enableNotifications": true,
+  "splashScreenFadeOutDuration": 300,
   "startUrl": "/",
   "iconUrl": "https://noesis-meditation-app.vercel.app/pwa-512x512.png",
   "maskableIconUrl": "https://noesis-meditation-app.vercel.app/pwa-maskable-512x512.png",
